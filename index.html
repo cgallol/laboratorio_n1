@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard de Sensores</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="user-info">
+        Bienvenido, <span id="fullName"></span>!
+        <span id="control-status"></span>
+        <span id="equipment-status"></span>
+      </div>
+      <div class="navbar-buttons">
+        <button id="admin-panel-button" style="display: none;">Admin Panel</button>
+        <button id="logout-button">Salir</button>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="contenedor">
+    <div class="graficos">
+      <div><h3>pH</h3><canvas id="graficoPh"></canvas></div>
+      <div><h3>Conductividad</h3><canvas id="graficoCond"></canvas></div>
+      <div><h3>Temperatura</h3><canvas id="graficoTemp"></canvas></div>
+      <div><h3>Turbidez</h3><canvas id="graficoTurb"></canvas></div>
+    </div>
+    <div class="panel-control">
+      <div class="panel-superior">
+        <h3>Sección de control</h3>
+        <div class="grupo-dosis-hierro">
+            <label for="hierro">Hierro (mL):</label>
+            <input type="number" id="hierro">
+            <button class="boton-ok" onclick="enviarOK('hierro')">OK</button>
+        </div>
+        <div class="grupo-dosis-citrato">
+          <label for="citrato">Citrato (mL):</label>
+          <input type="number" id="citrato">
+          <button class="boton-ok" onclick="enviarOK('citrato')">OK</button>
+        </div>
+        <div class="grupo-control-uv">
+          <label>UV:</label>
+          <button id="btnUV" class="estado-off" onclick="toggleDispositivo('uv', 'btnUV')">Apagado</button>
+        </div>
+        <div class="grupo-control-shaker">
+          <label>Shaker:</label>
+          <button id="btnShaker" class="estado-off" onclick="toggleDispositivo('shaker', 'btnShaker')">Apagado</button>
+        </div>
+        <div class="contenedor-flex">
+          <!-- Columna izquierda: Lecturas -->
+          <div class="medidas-sensores">
+            <div><label>Turbidez:</label> <span id="turbidez-value">0.00</span></div>
+            <div><label>Temperatura:</label> <span id="temperatura-value">0.00</span></div>
+            <div><label>pH:</label> <span id="ph-value">0.00</span></div>
+            <div><label>Conductividad:</label> <span id="conductividad-value">0.00</span></div>
+            <div><label>Uv:</label> <span id="uv-value">0.00</span></div>
+          </div>
+
+          <!-- Columna derecha: Botones -->
+          <div class="columna-botones">
+            <button class="boton-columna2" onclick="publicarAccion('referencia')">Referencia</button>
+            <button class="boton-columna" onclick="publicarAccion('inicio')">Inicio</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel-inferior">
+        <h3>Medición y toma de datos</h3>
+        <!-- Puedes agregar más controles aquí -->
+        <div class="botones-inferiores">
+          <button class="boton-columna" onclick="publicarAccion('medir')">Medir</button>
+          <button class="boton-columna" onclick="publicarAccion('retornar')">Retornar</button>
+        </div>
+        <div class="fila-inferior">
+          <button class="boton-columna" id="btnGuardar" onclick="toggleGuardar()">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
